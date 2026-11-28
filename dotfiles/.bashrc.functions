@@ -108,7 +108,7 @@ function github.list
 
 function github.cd
 {
-    declare -r workspace_dir=~/workspace/github.com/suzuki-kei
+    declare -r workspace_dir=~/workspace/github.com
 
     if [[ $# == 0 ]]; then
         cd -- "${workspace_dir}"
@@ -119,13 +119,13 @@ function github.cd
 
 function _github.cd.bash_complete
 {
-    declare -r workspace_dir=~/workspace/github.com/suzuki-kei
+    declare -r workspace_dir=~/workspace/github.com
 
     declare -r word="${COMP_WORDS[${COMP_CWORD}]}"
 
     if [[ ${COMP_CWORD} == 1 ]]; then
         declare dirnames
-        dirnames="$(find "${workspace_dir}" -mindepth 1 -maxdepth 1 -type d -printf '%P\n' | sort)"
+        dirnames="$(find "${workspace_dir}" -mindepth 2 -maxdepth 2 -type d -printf '%P\n' | sort)"
         (( $? == 0 )) || return
 
         COMPREPLY=($(compgen -W "${dirnames}" -- "${word}"))
